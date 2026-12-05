@@ -37,6 +37,7 @@ jobs:
           coverage: none
           extensions: :gd, :imagick
           ini-values: error_reporting=-1, display_errors=1
-      - run: php -r 'exit(extension_loaded("gd") ? 1 : 0);'
+      - run: |
+          php -r 'exit(extension_loaded("gd") ? 1 : 0);'
       - run: composer update --no-interaction --no-progress --prefer-dist
       - run: vendor/bin/phpunit
