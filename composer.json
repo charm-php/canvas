@@ -10,10 +10,10 @@
     }
   ],
   "require": {
-    "php": ">=8.2",
-    "ext-gd": "*"
+    "php": ">=8.2"
   },
   "suggest": {
+    "ext-gd": "Loads and saves images (PNG, JPEG, GIF, WebP) and draws text; drawing needs no extension",
     "ext-imagick": "Decodes more formats and enables toImagick() and fromImagick()"
   },
   "require-dev": {

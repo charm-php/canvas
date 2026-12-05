@@ -5,6 +5,8 @@ namespace Charm\Canvas\Tests;
 use Charm\Canvas\Canvas;
 use Charm\Canvas\Context;
 use Charm\Canvas\Surface;
+use Charm\Canvas\NotSupportedException;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -308,6 +310,28 @@ final class CanvasTest extends TestCase
         $this->assertNull($x->createPattern($tile, 'nope'), 'an invalid repetition is rejected');
     }
 
+    /** charm-php/canvas#2: ext-gd is only needed to load and save images. */
+    public function testDrawsWithoutGdAndSaysWhySavingNeedsIt(): void
+    {
+        if (\extension_loaded('gd')) {
+            $this->markTestSkipped('ext-gd is loaded (CI runs this without it)');
+        }
+        [$c, $x] = $this->canvas(4, 4);
+        $x->fillStyle = '#f00';
+        $x->fillRect(0, 0, 2, 2);
+        $this->assertSame([255, 0, 0, 255], $this->px($c, 1, 1));
+        $this->assertSame([0, 0, 0, 0], $this->px($c, 3, 3));
+        foreach ([fn () => $c->toPng(), fn () => Canvas::fromBytes('x'), fn () => $x->drawImage('x', 0, 0)] as $needsGd) {
+            try {
+                $needsGd();
+                $this->fail('expected a NotSupportedException');
+            } catch (NotSupportedException $e) {
+                $this->assertStringContainsString('ext-gd', $e->getMessage());
+            }
+        }
+    }
+
+    #[RequiresPhpExtension('gd')]
     public function testGdRoundTripIsPixelIdentical(): void
     {
         $gd = \imagecreatetruecolor(5, 4);
@@ -353,6 +377,7 @@ final class CanvasTest extends TestCase
         $this->assertSame(255, $a);
     }
 
+    #[RequiresPhpExtension('gd')]
     public function testPngRoundTrip(): void
     {
         [$c, $x] = $this->canvas(8, 8);
@@ -369,6 +394,7 @@ final class CanvasTest extends TestCase
         $this->assertEqualsWithDelta(128, \ord($p[3]), 2, 'alpha survives the codec');
     }
 
+    #[RequiresPhpExtension('gd')]
     public function testDataUrlAndJpeg(): void
     {
         [$c, $x] = $this->canvas(8, 8);
@@ -444,6 +470,7 @@ final class CanvasTest extends TestCase
         $this->assertGreaterThanOrEqual(28, \substr_count($dots['on'], "\1"));
     }
 
+    #[RequiresPhpExtension('gd')]
     public function testClearRectUnderScaleClearsDevicePixels(): void
     {
         [$c, $x] = $this->canvas(40, 40);
@@ -455,6 +482,7 @@ final class CanvasTest extends TestCase
         $this->assertSame(255, $this->px($c, 5, 5)[3]);
     }
 
+    #[RequiresPhpExtension('gd')]
     public function testDrawImageUnderScaleFromEverySource(): void
     {
         $gd = \imagecreatetruecolor(4, 4);

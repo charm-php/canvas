@@ -145,7 +145,10 @@ looser ones existing only where a measurement is written next to them.
 composer require charm/canvas
 ```
 
-PHP 8.2+ with `ext-gd`. With `ext-imagick` installed it is used for decoding and
+PHP 8.2+. Drawing needs no extension. Loading and saving images (`fromBytes()`,
+`fromFile()`, `toPng()`, `toJpeg()`, `toDataURL()`, GD handoff, `drawImage()` from bytes or a
+file) and drawing text need `ext-gd`; without it those throw a `NotSupportedException` that
+says so, and `fillText()` draws nothing. With `ext-imagick` installed it is used for decoding and
 for `toImagick()`/`fromImagick()`.
 
 ## API

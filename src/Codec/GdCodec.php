@@ -9,6 +9,9 @@ use Charm\Canvas\Surface;
 /**
  * GD-backed import/export.
  *
+ * Optional: a canvas draws without ext-gd. Constructing this codec without it
+ * throws a NotSupportedException, so loading or saving an image says why.
+ *
  * GD is used as a codec only: bytes and native images become Surfaces and back.
  * No drawing primitive of GD is used to render anything, so the raster output
  * does not depend on GD's polygon or line semantics.
@@ -18,6 +21,14 @@ final class GdCodec implements CodecInterface
     public static function isAvailable(): bool
     {
         return \extension_loaded('gd');
+    }
+
+    /** @throws NotSupportedException without ext-gd: drawing needs no codec, loading and saving images does */
+    public function __construct()
+    {
+        if (!self::isAvailable()) {
+            throw new NotSupportedException('Loading and saving images needs the gd extension (ext-gd); drawing works without it');
+        }
     }
 
     public function name(): string

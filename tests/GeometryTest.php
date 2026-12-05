@@ -3,6 +3,7 @@
 namespace Charm\Canvas\Tests;
 
 use Charm\Canvas\Canvas;
+use PHPUnit\Framework\Attributes\RequiresFunction;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -245,6 +246,7 @@ final class GeometryTest extends TestCase
         $this->assertSame([4, 4, 11, 11], $this->bbox($c), 'the rectangle doubles in device space');
     }
 
+    #[RequiresFunction('imagettftext')]
     public function testTextIsPlacedAndMeasured(): void
     {
         [$c, $x] = $this->canvas(60, 24);
@@ -269,6 +271,7 @@ final class GeometryTest extends TestCase
         $this->assertEqualsWithDelta(30, ($centred[0] + $centred[2]) / 2, 3, 'centred text centres');
     }
 
+    #[RequiresFunction('imagettftext')]
     public function testStrokeTextIsHollow(): void
     {
         [$c, $x] = $this->canvas(60, 24);

@@ -23,7 +23,7 @@ class Canvas
     public static ?string $renderer = null;
 
     private RendererInterface $surface;
-    private CodecInterface $codec;
+    private ?CodecInterface $codec = null;
     private ?Context $context = null;
 
     public function __construct(int $width, int $height)
@@ -31,7 +31,6 @@ class Canvas
         if ($width <= 0 || $height <= 0) {
             throw new \InvalidArgumentException('Canvas dimensions must be positive');
         }
-        $this->codec = self::makeCodec();
         $this->surface = self::newSurface($width, $height);
     }
 
@@ -64,7 +63,8 @@ class Canvas
     private static function makeCodec(): CodecInterface
     {
         $class = self::$codecClass ?? GdCodec::class;
-        if (!method_exists($class, 'isAvailable') || !$class::isAvailable()) {
+        // GdCodec's constructor says itself what is missing
+        if ($class !== GdCodec::class && (!method_exists($class, 'isAvailable') || !$class::isAvailable())) {
             throw new NotSupportedException("Image backend $class is not available on this system");
         }
         return new $class();
@@ -185,9 +185,10 @@ class Canvas
         return $this->surface;
     }
 
+    /** The codec that loads and saves images; made on first use, so drawing needs none. */
     public function codec(): CodecInterface
     {
-        return $this->codec;
+        return $this->codec ??= self::makeCodec();
     }
 
     /** canvas.reset(): clear and restore the default drawing state. */
@@ -203,12 +204,12 @@ class Canvas
 
     public function toPng(): string
     {
-        return $this->surface instanceof ImagickSurface ? $this->surface->toPng() : $this->codec->encodePng($this->surface);
+        return $this->surface instanceof ImagickSurface ? $this->surface->toPng() : $this->codec()->encodePng($this->surface);
     }
 
     public function toJpeg(int $quality = 90): string
     {
-        return $this->surface instanceof ImagickSurface ? $this->surface->toJpeg($quality) : $this->codec->encodeJpeg($this->surface, $quality);
+        return $this->surface instanceof ImagickSurface ? $this->surface->toJpeg($quality) : $this->codec()->encodeJpeg($this->surface, $quality);
     }
 
     /** toDataURL('image/png'|'image/jpeg', quality) */
@@ -226,12 +227,12 @@ class Canvas
 
     public function toGd(): \GdImage
     {
-        return $this->surface instanceof ImagickSurface ? $this->surface->toGd() : $this->codec->toGdImage($this->surface);
+        return $this->surface instanceof ImagickSurface ? $this->surface->toGd() : $this->codec()->toGdImage($this->surface);
     }
 
     public function toImagick(): \Imagick
     {
-        return $this->surface instanceof ImagickSurface ? $this->surface->toImagick() : $this->codec->toImagick($this->surface);
+        return $this->surface instanceof ImagickSurface ? $this->surface->toImagick() : $this->codec()->toImagick($this->surface);
     }
 
     /**
