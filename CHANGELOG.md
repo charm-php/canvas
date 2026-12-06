@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased]
+### Fixed
+- ext-gd is optional, as the README says: drawing needs no extension. Loading or
+  saving an image without gd says that it needs gd.
+- `toSurface()` with image bytes that contain a NUL byte works on PHP 8.6, where
+  `is_file()` throws for such a string.
+### Changed
+- CI tests PHP 8.6.
+
 ## [0.3.0]
 ### Changed
 - The package moved from phasync/canvas to charm/canvas, and the namespace from
