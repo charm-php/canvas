@@ -70,6 +70,12 @@ final class RendererTest extends TestCase
                 $c->lineTo(3, 14);
                 $c->stroke();
             }],
+            // canvas#1: under ImageMagick 7 an opaque blank layer (the clear and the drawImage cut-off) came out transparent
+            'clearRect' => [function ($c): void {
+                $c->fillStyle = '#2a9d8f';
+                $c->fillRect(2, 2, 30, 24);
+                $c->clearRect(8, 6, 12, 10);
+            }],
             'drawImage' => [function ($c): void {
                 $src = new Canvas(4, 4);
                 $s = $src->getContext();
