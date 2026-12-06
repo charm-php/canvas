@@ -1,6 +1,13 @@
 {
   "name": "charm/canvas",
-  "description": "The browser's 2D canvas API for PHP, over GD or Imagick",
+  "description": "The browser's 2D canvas API for PHP: draw with CanvasRenderingContext2D calls and export PNG or JPEG, rendered in PHP (GD or Imagick only as codecs).",
+  "keywords": ["canvas", "2d", "drawing", "graphics", "image", "png", "gd", "imagick"],
+  "homepage": "https://github.com/charm-php/canvas",
+  "support": {
+    "issues": "https://github.com/charm-php/canvas/issues",
+    "source": "https://github.com/charm-php/canvas",
+    "docs": "https://github.com/charm-php/canvas#readme"
+  },
   "type": "library",
   "license": "MIT",
   "authors": [
