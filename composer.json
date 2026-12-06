@@ -36,5 +36,10 @@
       "Charm\\Canvas\\Tests\\": "tests/",
       "Charm\\Canvas\\Conformance\\": "tests/Conformance/"
     }
+  },
+  "extra": {
+    "branch-alias": {
+      "dev-main": "0.3.x-dev"
+    }
   }
 }
