@@ -91,7 +91,7 @@ final class ImagickSurface implements RendererInterface
         $im = new \Imagick();
         $im->setOption('filter', 'point'); // distortImage(): interpolate instead of EWA
         $im->newImage($w, $h, self::pixel($color), 'png');
-        $im->setImageAlphaChannel(\Imagick::ALPHACHANNEL_ACTIVATE);
+        $im->setImageAlphaChannel(\Imagick::ALPHACHANNEL_SET);
         return $im;
     }
 
@@ -449,7 +449,7 @@ final class ImagickSurface implements RendererInterface
      */
     private function transformed(\Imagick $img, Matrix $m, int $x0, int $y0, int $w, int $h, bool $smooth, int $virtual = \Imagick::VIRTUALPIXELMETHOD_TRANSPARENT): \Imagick
     {
-        $img->setImageAlphaChannel(\Imagick::ALPHACHANNEL_ACTIVATE);
+        $img->setImageAlphaChannel(\Imagick::ALPHACHANNEL_SET);
         $img->setImageVirtualPixelMethod($virtual);
         // ImageMagick 6 builds of ext-imagick call it NEARESTNEIGHBOR, ImageMagick 7 builds NEAREST_PIXEL (another value)
         $nearest = \defined('Imagick::INTERPOLATE_NEARESTNEIGHBOR') ? \Imagick::INTERPOLATE_NEARESTNEIGHBOR : \constant('Imagick::INTERPOLATE_NEAREST_PIXEL');
