@@ -6,8 +6,11 @@
   saving an image without gd says that it needs gd.
 - `toSurface()` with image bytes that contain a NUL byte works on PHP 8.6, where
   `is_file()` throws for such a string.
+- The Imagick renderer under ImageMagick 7: `drawImage()` painted only a strip of
+  the image and `clearRect()` cleared nothing, because an opaque layer came out
+  transparent (#1).
 ### Changed
-- CI tests PHP 8.6.
+- CI tests PHP 8.6, and loads ext-imagick, so the two renderers are compared.
 
 ## [0.3.0]
 ### Changed
